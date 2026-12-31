@@ -1,0 +1,26 @@
+# Tasks
+
+## 1. Module Scaffolding, Input Validation & Core Metrics (`MAE`, `RMSE`, `MAPE`, `WAPE`)
+
+- [x] 1.1 Create `src/evaluation.py` with schema/policy constants (`REQUIRED_FORECAST_COLUMNS`, `UNSEEN_SEGMENT_LABEL`, `VALID_ZERO_HANDLING`, `DEFAULT_ABC_THRESHOLDS`, `DEFAULT_INTERMITTENCY_THRESHOLDS`), `EvaluationResult` dataclass, shared validation helper `_validate_and_align_arrays` (enforcing 1D shape, equal length, non-empty, numeric non-boolean, finite values, exact Pandas `Series` index equality, and optional non-negative actuals check), and pure metric functions `mae`, `rmse`, zero-demand-safe masked `mape`, `wape`, and `compute_metric_summary`; verify import succeeds via `.venv/bin/python -c "import src.evaluation"`.
+- [x] 1.2 Create `tests/test_evaluation.py` with hand-calculated miniature series unit tests using `pytest.approx` covering `mae`, `rmse`, masked `mape`, `wape`, and `compute_metric_summary`, explicitly testing partial zero-demand periods, all-zero actuals (`NaN` without `ZeroDivisionError` or `inf`), perfect forecasts (`0.0`), under/over-forecast symmetry, negative predictions vs. rejected negative actuals, misaligned/reordered Pandas Series indices, `NaN`/`inf` inputs, empty inputs, and length mismatches; verify with `.venv/bin/pytest tests/test_evaluation.py -k "metric or validation or mape or wape"`.
+
+## 2. Leak-Free Train-Only SKU Segmentation (Exposé Risk #1)
+
+- [x] 2.1 Implement train-only SKU segmentation helpers in `src/evaluation.py`: nullable `stock_code` normalization, `assign_abc_segments` (volume or revenue cumulative share with deterministic tie-breaking and `cum_share <= threshold` plus top-SKU-always-A assignment), `assign_intermittency_segments` (training zero-demand share with configurable thresholds), and `build_sku_segments` combining both segment axes plus train diagnostics; verify via `.venv/bin/python -c "from src.evaluation import assign_abc_segments, assign_intermittency_segments, build_sku_segments"`.
+- [x] 2.2 Add hand-calculated synthetic unit tests in `tests/test_evaluation.py` verifying ABC volume/revenue tier boundaries, single-SKU dominance edge case, deterministic tie-breaking, intermittency/velocity tier boundaries, configurable threshold overrides, strict train-only invariance (mutating val/test data has zero effect on assigned segments), and explicit `"unseen"` labeling for cold-start SKUs absent from training; verify with `.venv/bin/pytest tests/test_evaluation.py -k "segment"`.
+
+## 3. Standardized Forecast Evaluation & Multi-Model Comparison
+
+- [x] 3.1 Implement `validate_forecasts_df`, `evaluate_forecasts`, and `compare_models` in `src/evaluation.py` accepting canonical forecast DataFrames (`date`, `stock_code`, `y_true`, `y_pred`, `model_name`) or mappings/sequences of per-model DataFrames, validating required columns, finite values, non-negative `y_true`, unique `(model_name, stock_code, date)` keys, and (by default in `compare_models`) identical `(stock_code, date)` keys and `y_true` values across compared models, returning vectorized overall, per-segment, and per-SKU summary tables with deterministic ranking and full zero-demand diagnostics (`n_obs`, `zero_demand_count`, `zero_demand_rate`, `mape_n_obs`, `total_actual_demand`).
+- [x] 3.2 Add hand-calculated synthetic unit tests in `tests/test_evaluation.py` using `pytest.approx` verifying `evaluate_forecasts` and `compare_models` across multiple models, overall/per-segment/per-SKU metric conservation (`sum(segment.n_obs) == overall.n_obs`), deterministic `rank_by` ordering with tie-breaking and `NaN`-last placement, cold-start `"unseen"` segment evaluation, duplicate-key rejection, and strict cross-model key/target alignment failure vs. opt-out (`require_aligned_keys=False`); verify with `.venv/bin/pytest tests/test_evaluation.py -k "evaluate or compare"`.
+
+## 4. Deterministic CSV & JSON Export Helpers
+
+- [x] 4.1 Implement `export_evaluation_results` in `src/evaluation.py` persisting `overall`, `by_<segment_col>`, `by_sku`, and combined `summary.json` files to a target directory with automatic directory creation and strict RFC 8259 JSON serialization (`allow_nan=False`, converting `NaN` metrics to JSON `null`).
+- [x] 4.2 Add unit tests in `tests/test_evaluation.py` using `tmp_path` verifying CSV round-trip columns/values and strict JSON parsing (`json.loads(..., parse_constant=...)`) on evaluation results containing all-zero SKUs (`NaN` `mape`/`wape` serialized as `null`); verify with `.venv/bin/pytest tests/test_evaluation.py -k "export"`.
+
+## 5. Integration & Processed-Data Smoke Verification
+
+- [x] 5.1 Run the full test suite (`.venv/bin/pytest -v`) to verify all `tests/test_evaluation.py` and existing `tests/test_data_prep.py` tests pass with zero warnings or regressions.
+- [x] 5.2 Run a lightweight read-only integration smoke check against `data/processed/weekly_train.csv` and `data/processed/weekly_val.csv` (e.g., evaluating a trivial zero/constant dummy forecast in-memory without writing to `data/processed/`) confirming `build_sku_segments`, `evaluate_forecasts`, and `compare_models` handle the real 4,223 train SKUs, 39.9% zero-demand weeks, and 240 cold-start validation SKUs cleanly without errors or `inf` outputs.
