@@ -1,0 +1,125 @@
+{
+  "input_path": "data/raw/online_retail_II.xlsx",
+  "output_dir": "data/processed",
+  "sheet_row_counts": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+  },
+  "raw_rows": 1067371,
+  "rows_removed_by_rule": {
+    "exact_duplicates_removed": 34335,
+    "missing_invoice_date_removed": 0,
+    "missing_stock_code_removed": 0,
+    "cancelled_invoices_removed": 19104,
+    "non_positive_quantity_removed": 3393,
+    "non_positive_price_removed": 2626,
+    "non_merchandise_removed": 4496,
+    "anomalies_removed": 0
+  },
+  "total_rows_removed": 63954,
+  "cleaned_rows": 1003417,
+  "missing_customer_id_retained": 226838,
+  "unique_skus": 4731,
+  "excluded_non_merchandise_codes": [
+    "ADJUST",
+    "ADJUST2",
+    "AMAZONFEE",
+    "B",
+    "BANK CHARGES",
+    "C2",
+    "CRUK",
+    "D",
+    "DOT",
+    "M",
+    "PADS",
+    "POST",
+    "S",
+    "TEST001",
+    "TEST002"
+  ],
+  "anomaly_report": {
+    "action": "flag",
+    "max_quantity": 10000.0,
+    "max_price": 10000.0,
+    "iqr_multiplier": 3.0,
+    "detected_total": 7,
+    "detected_quantity": 7,
+    "detected_price": 0,
+    "removed": 0,
+    "train_only_iqr_diagnostic": {
+      "diagnostic_only": true,
+      "scope": "train_transactions_only",
+      "train_cutoff_exclusive": "2011-05-02",
+      "iqr_multiplier": 3.0,
+      "quantity_upper_fence": 41.0,
+      "train_rows_above_quantity_fence": 24513,
+      "price_upper_fence": 13.09,
+      "train_rows_above_price_fence": 13719
+    }
+  },
+  "resampled_totals": {
+    "daily_rows": 2241414,
+    "weekly_rows": 323834
+  },
+  "splits": {
+    "ratios_requested": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "daily": {
+      "freq": "D",
+      "val_start_cutoff": "2011-05-02",
+      "test_start_cutoff": "2011-08-22",
+      "train": {
+        "min_date": "2009-12-01",
+        "max_date": "2011-05-01",
+        "row_count": 1595960,
+        "unique_skus": 4223
+      },
+      "val": {
+        "min_date": "2011-05-02",
+        "max_date": "2011-08-21",
+        "row_count": 334094,
+        "unique_skus": 3207
+      },
+      "test": {
+        "min_date": "2011-08-22",
+        "max_date": "2011-12-09",
+        "row_count": 311360,
+        "unique_skus": 3206
+      }
+    },
+    "weekly": {
+      "freq": "W",
+      "val_start_cutoff": "2011-05-02",
+      "test_start_cutoff": "2011-08-22",
+      "train": {
+        "min_date": "2009-11-30",
+        "max_date": "2011-04-25",
+        "row_count": 229914,
+        "unique_skus": 4223
+      },
+      "val": {
+        "min_date": "2011-05-02",
+        "max_date": "2011-08-15",
+        "row_count": 47954,
+        "unique_skus": 3207
+      },
+      "test": {
+        "min_date": "2011-08-22",
+        "max_date": "2011-12-05",
+        "row_count": 45966,
+        "unique_skus": 3206
+      }
+    }
+  },
+  "output_files": {
+    "daily_train.csv": "data/processed/daily_train.csv",
+    "daily_val.csv": "data/processed/daily_val.csv",
+    "daily_test.csv": "data/processed/daily_test.csv",
+    "weekly_train.csv": "data/processed/weekly_train.csv",
+    "weekly_val.csv": "data/processed/weekly_val.csv",
+    "weekly_test.csv": "data/processed/weekly_test.csv"
+  }
+}
