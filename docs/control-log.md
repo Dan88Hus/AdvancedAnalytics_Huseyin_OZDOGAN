@@ -18,3 +18,14 @@
   - Synchronized ABC cutoff rule wording in `design.md` with `spec.md` (`cum_share <= threshold` with top-ranked positive SKU guaranteed class `A`) to handle both standard Pareto splits and single-dominant-SKU edge cases consistently.
   - Verified independent execution: `.venv/bin/pytest -v -W error` (42/42 passed in 0.65s: 15 `data-prep` + 27 `evaluation`, 0 warnings) and read-only integration smoke check on `data/processed/weekly_{train,val}.csv` (4,223 train SKUs segmented; 47,954 val rows with 39.89% zero-demand and 240 cold-start `"unseen"` SKUs; 0 `inf` values).
 - **Decision:** Accepted and archived (`openspec validate --specs --strict` passed: 2/2 specs, 0 warnings).
+
+## 2027-01-01 — Capability: `baseline-models`
+
+- **Commit Hash:** `efa1646`
+- **Artifacts:** `openspec/specs/baseline-models/spec.md`, `openspec/changes/archive/2027-01-01-baseline-models/`, `src/baseline_models.py`, `tests/test_baseline_models.py`, `results/baselines/`
+- **Human Review & Intervention (Modify / Accept):**
+  - Ran `openspec validate baseline-models --strict` locally (unavailable in agent sandbox) and caught 7 `[WARNING]` violations for requirement paragraphs exceeding 500 characters; instructed agent to tighten all 8 requirements to 265–421 characters before coding.
+  - Added explicit implementation guardrail requiring duplicate `(stock_code, date)` rejection and chronological per-SKU sorting on `fit_df` (including `concat([train_df, val_df])` in `train_val` mode).
+  - Verified classical modeling decisions: damped additive `holt` / `holt_winters`, weekly `m=4` / daily `m=7` seasonality policy (documenting why `m=52` requires >= 104 weeks vs. 74 available), `use_brute=False` (~65s full suite across 3,207 SKUs), exact calendar step-offset alignment, and deterministic fallback chain.
+  - Verified independent execution: `openspec validate --specs --strict` (3/3 specs, 0 warnings), `.venv/bin/pytest -v -W error` (61/61 passed in 2.54s), and end-to-end `weekly` / `val` CLI run (`moving_average` `k=12` ranked #1 with RMSE 79.89, MAE 25.48, WAPE 82.62%, outperforming `ses` 81.28, `holt` 83.20, and `holt_winters` 86.44; zero numerical failures across all 3,207 SKUs).
+- **Decision:** Accepted and archived (`openspec validate --specs --strict` passed: 3/3 specs, 0 warnings).
