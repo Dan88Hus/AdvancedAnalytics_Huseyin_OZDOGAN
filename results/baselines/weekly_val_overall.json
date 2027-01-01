@@ -1,0 +1,80 @@
+[
+  {
+    "rank": 1,
+    "model_name": "moving_average",
+    "mae": 25.48345197607303,
+    "rmse": 79.89168780881775,
+    "mape": 222.34884889813043,
+    "wape": 82.61509895358917,
+    "n_obs": 47954,
+    "zero_demand_count": 19131,
+    "zero_demand_rate": 0.39894482212119947,
+    "mape_n_obs": 28823,
+    "total_actual_demand": 1479189.0
+  },
+  {
+    "rank": 2,
+    "model_name": "ses",
+    "mae": 27.207407860320334,
+    "rmse": 81.28222438941879,
+    "mape": 266.15237082665533,
+    "wape": 88.2040115586177,
+    "n_obs": 47954,
+    "zero_demand_count": 19131,
+    "zero_demand_rate": 0.39894482212119947,
+    "mape_n_obs": 28823,
+    "total_actual_demand": 1479189.0
+  },
+  {
+    "rank": 3,
+    "model_name": "holt",
+    "mae": 27.38522044941646,
+    "rmse": 83.20033006289002,
+    "mape": 257.22362321340694,
+    "wape": 88.78046425651603,
+    "n_obs": 47954,
+    "zero_demand_count": 19131,
+    "zero_demand_rate": 0.39894482212119947,
+    "mape_n_obs": 28823,
+    "total_actual_demand": 1479189.0
+  },
+  {
+    "rank": 4,
+    "model_name": "holt_winters",
+    "mae": 28.479968816248434,
+    "rmse": 86.43985330763957,
+    "mape": 273.2576122528855,
+    "wape": 92.32954170253952,
+    "n_obs": 47954,
+    "zero_demand_count": 19131,
+    "zero_demand_rate": 0.39894482212119947,
+    "mape_n_obs": 28823,
+    "total_actual_demand": 1479189.0
+  },
+  {
+    "rank": 5,
+    "model_name": "naive",
+    "mae": 27.66296867831672,
+    "rmse": 95.99062575875396,
+    "mape": 176.46122375182338,
+    "wape": 89.68089946585596,
+    "n_obs": 47954,
+    "zero_demand_count": 19131,
+    "zero_demand_rate": 0.39894482212119947,
+    "mape_n_obs": 28823,
+    "total_actual_demand": 1479189.0
+  },
+  {
+    "rank": 6,
+    "model_name": "seasonal_naive",
+    "mae": 29.59492430245652,
+    "rmse": 103.40111876839526,
+    "mape": 226.20125635008677,
+    "wape": 95.94412884357577,
+    "n_obs": 47954,
+    "zero_demand_count": 19131,
+    "zero_demand_rate": 0.39894482212119947,
+    "mape_n_obs": 28823,
+    "total_actual_demand": 1479189.0
+  }
+]
