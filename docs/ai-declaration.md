@@ -12,9 +12,9 @@ AI assistance was used throughout software engineering, specification authoring,
 
 | Role in Workflow | Tool / Platform | Model / Version | Scope of Use |
 | :--- | :--- | :--- | :--- |
-| Primary Coding Agent | **Google Antigravity** | `[CONFIRM MODEL VERSION]` | Drafting OpenSpec artifacts (`proposal.md`, `design.md`, `spec.md`, `tasks.md`), implementing `src/*.py` modules and `tests/test_*.py` synthetic tests, executing local test/CLI verification commands, and generating reporting/documentation artifacts. |
-| Spec-Driven Governance | **OpenSpec** (`openspec/config.yaml`, `schema: spec-driven`) | `[CONFIRM OPENSPEC CLI VERSION]` | Structuring all five capabilities (`data-prep`, `evaluation`, `baseline-models`, `advanced-models`, `reporting`), running local `openspec validate --all --strict`, and archiving completed change specs. |
-| External Design & Review Chat | `[CONFIRM EXTERNAL CHAT TOOL, e.g., ChatGPT / Claude / Gemini Web]` | `[CONFIRM MODEL VERSION]` | Architectural design review, risk-mitigation checks (e.g., temporal leakage, zero-demand metrics, cold-start accounting), and pre-approval guardrail formulation prior to agent execution. |
+| Primary Coding Agent | **Google Antigravity** | `Neon` | Drafting OpenSpec artifacts (`proposal.md`, `design.md`, `spec.md`, `tasks.md`), implementing `src/*.py` modules and `tests/test_*.py` synthetic tests, executing local test/CLI verification commands, and generating reporting/documentation artifacts. |
+| Spec-Driven Governance | **OpenSpec** (`openspec/config.yaml`, `schema: spec-driven`) | `2.4.2` | Structuring all five capabilities (`data-prep`, `evaluation`, `baseline-models`, `advanced-models`, `reporting`), running local `openspec validate --all --strict`, and archiving completed change specs. |
+| External Design & Review Chat | **Google Gemini** | `Helium` | Architectural design review, risk-mitigation checks (e.g., temporal leakage, zero-demand metrics, cold-start accounting), and pre-approval guardrail formulation prior to agent execution. |
 
 ### Unused Tooling Note (`opencode.json`)
 
