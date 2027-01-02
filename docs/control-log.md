@@ -53,3 +53,8 @@
   - Conducted post-test RMSE diagnostic on the `unseen` segment (`6,363` rows, `RMSE = 1029.79`) and isolated a single cold-start outlier row (`2011-12-05`, `stock_code = 23843`, `in_val = False`, `total_quantity = 80,995`, `y_pred = 36.96`, `order_count = 1`) accounting for `97.13%` of `unseen` SSE, documenting why `WAPE` (`lgbm_l1: 73.22%`) and `lgbm_tweedie` (`RMSE: 394.35`, #1 overall) must be interpreted alongside outlier sensitivity in the seminar paper.
   - Verified test & artifact integrity: `.venv/bin/pytest -v -W error` (81/81 passed in 12.83s), 37/37 strict RFC 8259 JSON files, 28/28 SHA-256 input checksums matching `report_manifest.json`, and 107.81s full `--run-test-eval` runtime.
 - **Decision:** Accepted and archived (`2027-01-02-reporting`).
+
+### Post-Test Sensitivity Note (`23843` on `2011-12-05` Excluded)
+- Full suite re-verified: `.venv/bin/pytest -v -W error` -> `81 passed in 11.45s`.
+- Excluding the single cold-start outlier row (`stock_code = 23843`, `2011-12-05`, `80,995` units, `order_count = 1`) keeps `lgbm_tweedie` #1 on RMSE with a wider margin (`113.69` vs. `ses` `118.55`, `moving_average` `119.17`, `lgbm_l1` `119.26`, `lgbm_l2` `120.25`, `holt` `121.73`, `holt_winters` `123.22`, `naive` `130.98`, `seasonal_naive` `136.61`).
+- WAPE stays stable (moving only ~0.3–0.9 pp across models), with `lgbm_l1` leading at `72.28%` vs. `moving_average` `77.47%`, `ses` `79.44%`, and `lgbm_tweedie` `81.72%`.
