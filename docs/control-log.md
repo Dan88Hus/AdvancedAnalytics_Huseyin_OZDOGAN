@@ -40,3 +40,16 @@
   - Added two implementation guardrails prior to approval: exact feature-column and `CategoricalDtype` parity between `.fit()` and `.predict()` under `lightgbm 4.7.0` / `pytest -W error`, plus explicit duplicate `(stock_code, date)` rejection and per-SKU chronological sorting on `fit_df` (including `train_val`) and `target_df`.
   - Verified independent execution: `openspec validate --specs --strict` (4/4 specs, 0 warnings), `.venv/bin/pytest -v -W error` (73/73 passed in 3.87s), 12/12 strict RFC 8259 JSON files validated, and combined `weekly` / `val` benchmark (`lgbm_tweedie` ranked #1 on RMSE at 78.40 with 0 clipped negatives and -14.07 RMSE gain on `unseen` cold-start SKUs; `lgbm_l1` achieved best MAE 23.34 and WAPE 75.67%; `lgbm_l2` degraded to RMSE 93.52 / intermittent WAPE 232.77%, empirically confirming heavy-tail sensitivity).
 - **Decision:** Accepted and archived (`openspec validate --specs --strict` passed: 4/4 specs, 0 warnings).
+
+## 2027-01-02 — Capability: `reporting`
+
+- **Commit Hash:** `4132548`
+- **Artifacts:** `openspec/specs/reporting/spec.md`, `openspec/changes/archive/2027-01-02-reporting/`, `src/reporting.py`, `tests/test_reporting.py`, `results/reports/` (`figures/fig1`–`fig5`, `tables/table1`–`table3` in `.csv`/`.md`/`.tex`, `report_summary.md`, `report_manifest.json`), `results/baselines/weekly_test_*`, `results/advanced/weekly_test_*`
+- **Human Review & Intervention (Modify / Accept):**
+  - Ran `openspec validate reporting --strict` locally (0 errors, 0 warnings on first pass).
+  - Verified zero-leakage locked final test protocol: `val`-locked hyperparameters (`moving_average` `k=12`, `lgbm_tweedie` `p=1.7`), `train_val` refit onto `weekly_test.csv` (`45,966` rows, `3,206` SKUs, `25.20%` zeros), zero test-set tuning, and `train`-only `sku_segments`.
+  - Added two implementation guardrails prior to approval: LaTeX escaping strictly scoped to `.tex` exports (clean unescaped `.md` tables and `report_summary.md`), and explicit distinction between train-unseen evaluation segment (`505` SKUs) and `train_val` fit-time true cold-start count (`268` SKUs).
+  - Visually caught `fig5` right-panel legend overlap (re-rendered and re-verified).
+  - Conducted post-test RMSE diagnostic on the `unseen` segment (`6,363` rows, `RMSE = 1029.79`) and isolated a single cold-start outlier row (`2011-12-05`, `stock_code = 23843`, `in_val = False`, `total_quantity = 80,995`, `y_pred = 36.96`, `order_count = 1`) accounting for `97.13%` of `unseen` SSE, documenting why `WAPE` (`lgbm_l1: 73.22%`) and `lgbm_tweedie` (`RMSE: 394.35`, #1 overall) must be interpreted alongside outlier sensitivity in the seminar paper.
+  - Verified test & artifact integrity: `.venv/bin/pytest -v -W error` (81/81 passed in 12.83s), 37/37 strict RFC 8259 JSON files, 28/28 SHA-256 input checksums matching `report_manifest.json`, and 107.81s full `--run-test-eval` runtime.
+- **Decision:** Accepted and archived (`2027-01-02-reporting`).
