@@ -1,0 +1,41 @@
+[
+  {
+    "rank": 1,
+    "model_name": "lgbm_tweedie",
+    "mae": 42.41468361575919,
+    "rmse": 394.3518444911889,
+    "mape": 310.05135609561887,
+    "wape": 82.34354727881475,
+    "n_obs": 45966,
+    "zero_demand_count": 11583,
+    "zero_demand_rate": 0.2519906017491189,
+    "mape_n_obs": 34383,
+    "total_actual_demand": 2367682.0
+  },
+  {
+    "rank": 2,
+    "model_name": "lgbm_l1",
+    "mae": 37.7167934711602,
+    "rmse": 396.11658346725767,
+    "mape": 124.78290160566705,
+    "wape": 73.22309873941474,
+    "n_obs": 45966,
+    "zero_demand_count": 11583,
+    "zero_demand_rate": 0.2519906017491189,
+    "mape_n_obs": 34383,
+    "total_actual_demand": 2367682.0
+  },
+  {
+    "rank": 3,
+    "model_name": "lgbm_l2",
+    "mae": 45.44046519721856,
+    "rmse": 396.34158573455693,
+    "mape": 332.65129142665165,
+    "wape": 88.21777684905946,
+    "n_obs": 45966,
+    "zero_demand_count": 11583,
+    "zero_demand_rate": 0.2519906017491189,
+    "mape_n_obs": 34383,
+    "total_actual_demand": 2367682.0
+  }
+]

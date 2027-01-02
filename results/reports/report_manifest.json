@@ -1,0 +1,346 @@
+{
+  "granularity": "weekly",
+  "generated_at_utc": "2027-01-02T01:50:04.607479+00:00",
+  "total_runtime_seconds": 4.9679,
+  "dpi": 300,
+  "matplotlib_backend": "Agg",
+  "test_eval_executed": false,
+  "test_fit_mode": "train_val",
+  "segment_fit_split": "train",
+  "alignment_verified": true,
+  "models": [
+    "naive",
+    "seasonal_naive",
+    "moving_average",
+    "ses",
+    "holt",
+    "holt_winters",
+    "lgbm_tweedie",
+    "lgbm_l2",
+    "lgbm_l1"
+  ],
+  "locked_hyperparameters": {
+    "granularity": "weekly",
+    "rank_by": "rmse",
+    "baselines": {
+      "moving_average_window": 12,
+      "seasonal_periods": 4,
+      "damped_trend": true,
+      "initialization_method": "estimated",
+      "use_brute": false
+    },
+    "advanced": {
+      "random_state": 42,
+      "n_jobs": 1,
+      "models": {
+        "lgbm_tweedie": {
+          "n_estimators": 250,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 30,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "tweedie_variance_power": 1.7
+        },
+        "lgbm_l2": {
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0
+        },
+        "lgbm_l1": {
+          "n_estimators": 200,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0
+        }
+      }
+    }
+  },
+  "selected_representative_skus": {
+    "smooth": {
+      "stock_code": "22111",
+      "segment": "smooth",
+      "abc_segment": "A",
+      "in_train": true,
+      "in_val": true,
+      "true_train_val_cold_start": false,
+      "test_n_obs": 16,
+      "test_total_quantity": 3007.0,
+      "test_zero_rate": 0.0
+    },
+    "intermittent": {
+      "stock_code": "17084R",
+      "segment": "intermittent",
+      "abc_segment": "A",
+      "in_train": true,
+      "in_val": true,
+      "true_train_val_cold_start": false,
+      "test_n_obs": 16,
+      "test_total_quantity": 1008.0,
+      "test_zero_rate": 0.5
+    },
+    "unseen": {
+      "stock_code": "23431",
+      "segment": "unseen",
+      "abc_segment": "unseen",
+      "in_train": false,
+      "in_val": false,
+      "true_train_val_cold_start": true,
+      "test_n_obs": 15,
+      "test_total_quantity": 1449.0,
+      "test_zero_rate": 0.0
+    }
+  },
+  "summary": {
+    "path": "results/reports/report_summary.md",
+    "size_bytes": 5024,
+    "sha256": "bafa3cfc160b4991de2f626457b5915ff6ae7d83a963c712f3ee485e4ecd7192"
+  },
+  "figures": {
+    "fig1_model_comparison": {
+      "path": "results/reports/figures/fig1_model_comparison.png",
+      "dpi": 300,
+      "size_bytes": 384810,
+      "sha256": "68bfc37346187cab592088315cd58e2bf6b8dd5dceeac25d96df010410b5cfa7"
+    },
+    "fig2_segment_performance": {
+      "path": "results/reports/figures/fig2_segment_performance.png",
+      "dpi": 300,
+      "size_bytes": 665822,
+      "sha256": "00847f0beb995f3c98aaa624632e822be2932f50f146fda4ea8a97608cd23a42"
+    },
+    "fig3_feature_importance": {
+      "path": "results/reports/figures/fig3_feature_importance.png",
+      "dpi": 300,
+      "size_bytes": 388253,
+      "sha256": "23220c04a9c4b833ae61f66ce54682574205745fa1139ebc7eca79bae1cc8e59"
+    },
+    "fig4_forecast_trajectories": {
+      "path": "results/reports/figures/fig4_forecast_trajectories.png",
+      "dpi": 300,
+      "size_bytes": 712428,
+      "sha256": "afa452064674b5dd02009e9f29196882c03557b8163aa532689ef35025c75479"
+    },
+    "fig5_zero_demand_diagnostics": {
+      "path": "results/reports/figures/fig5_zero_demand_diagnostics.png",
+      "dpi": 300,
+      "size_bytes": 452176,
+      "sha256": "e19419ce2cca091151eaad9f188b964f3b92000b3f1936439f3b84c041906bf0"
+    }
+  },
+  "tables": {
+    "table1_overall_leaderboard": {
+      "row_count": 9,
+      "files": {
+        "csv": {
+          "path": "results/reports/tables/table1_overall_leaderboard.csv",
+          "size_bytes": 1634,
+          "sha256": "4c3c3da70d8da196c18000e25c8b38fd1faae08d80039793532b6a6ba5e748c7"
+        },
+        "md": {
+          "path": "results/reports/tables/table1_overall_leaderboard.md",
+          "size_bytes": 1584,
+          "sha256": "a342723fd7a2066f1312ff1bd4adcad0105c66794330199b7d5ec2310878168e"
+        },
+        "tex": {
+          "path": "results/reports/tables/table1_overall_leaderboard.tex",
+          "size_bytes": 1268,
+          "sha256": "2d717e49beee8683d921e6de473a22991997a80a8dc5d7b8a28b1bdcd0327ef1"
+        }
+      }
+    },
+    "table2_segment_comparison": {
+      "row_count": 8,
+      "files": {
+        "csv": {
+          "path": "results/reports/tables/table2_segment_comparison.csv",
+          "size_bytes": 1605,
+          "sha256": "2f1c529ba935b5e58848df5e90d4b8e30e7986734a2ac6400a524d7a1282f7e9"
+        },
+        "md": {
+          "path": "results/reports/tables/table2_segment_comparison.md",
+          "size_bytes": 1640,
+          "sha256": "d862414d2ef180614180dcd791fe0057fca575a4ae0e9872a1bca4d4a46e55c2"
+        },
+        "tex": {
+          "path": "results/reports/tables/table2_segment_comparison.tex",
+          "size_bytes": 1276,
+          "sha256": "525bf10209e137b0a59146c2556977ea38d402eba181b818ce7206156f71b688"
+        }
+      }
+    },
+    "table3_dataset_and_risk_summary": {
+      "row_count": 16,
+      "files": {
+        "csv": {
+          "path": "results/reports/tables/table3_dataset_and_risk_summary.csv",
+          "size_bytes": 2080,
+          "sha256": "efcabc5108ee52ba2cbaa7c5cb60a71a5b64c4bd7dd255a77aed13864e41abc9"
+        },
+        "md": {
+          "path": "results/reports/tables/table3_dataset_and_risk_summary.md",
+          "size_bytes": 4392,
+          "sha256": "49d5ba80701f0128a810845c39c6eb2519499ae46df1860d5c31af1ac088819a"
+        },
+        "tex": {
+          "path": "results/reports/tables/table3_dataset_and_risk_summary.tex",
+          "size_bytes": 2484,
+          "sha256": "cfdd312680e229360da87b9029d39df74ee70471e74625ed24ae89022597aa2f"
+        }
+      }
+    }
+  },
+  "input_artifacts": [
+    {
+      "path": "data/processed/cleaning_summary.json",
+      "size_bytes": 3135,
+      "sha256": "53f8a16436461b713e5ab2759a9e67a2d85fc0df73cd2bb5af906ac4c3b95df3"
+    },
+    {
+      "path": "data/processed/weekly_train.csv",
+      "size_bytes": 8541521,
+      "sha256": "8d5d98d51b5c0cf8e779918effb57da24159f64699ae8044383f62a8ede7f74a"
+    },
+    {
+      "path": "data/processed/weekly_val.csv",
+      "size_bytes": 1790508,
+      "sha256": "b96f9413c6a6b1baf9853be9677de97618b18b0f7bcaa8a0d279455a5a6adfde"
+    },
+    {
+      "path": "data/processed/weekly_test.csv",
+      "size_bytes": 1871197,
+      "sha256": "a58adeca1a1396716a1ad1a1b12cd386c5d0d157b58bf22f83b35c14b9d38a01"
+    },
+    {
+      "path": "results/baselines/weekly_val_run_metadata.json",
+      "size_bytes": 8388,
+      "sha256": "c9503cb456df868dde5d8eeb02c2dbb94c39b925742e1c6256519dbbef7e9a7a"
+    },
+    {
+      "path": "results/baselines/weekly_test_run_metadata.json",
+      "size_bytes": 6502,
+      "sha256": "c95bc7c6afee0dc15f42429597c5f2fb7ce3dcb0f7f39fad04f732b69c3cc500"
+    },
+    {
+      "path": "results/advanced/weekly_val_run_metadata.json",
+      "size_bytes": 28527,
+      "sha256": "78b87891a378febd9f9120953bf3704c37f7958987a4d28959a7eac6074ad5f1"
+    },
+    {
+      "path": "results/advanced/weekly_test_run_metadata.json",
+      "size_bytes": 16142,
+      "sha256": "21cda3fb1dc5b41f5277b374ed92a3a2ca7044ecf8c185f4f9388d032e5ad31c"
+    },
+    {
+      "path": "results/advanced/weekly_val_feature_importance.csv",
+      "size_bytes": 10477,
+      "sha256": "0d6ffd14f22be0da6006ff39dae4137c286f5d9d5efea9f384296e4f58f69a20"
+    },
+    {
+      "path": "results/advanced/weekly_test_feature_importance.csv",
+      "size_bytes": 10502,
+      "sha256": "660eced9f234f5288aaa2af41ce32375ce5eae13aa983d73264eddd1f9e9bdd4"
+    },
+    {
+      "path": "results/baselines/weekly_val_forecasts_naive.csv",
+      "size_bytes": 1534191,
+      "sha256": "bd16e99fc999f107d102f94a55214db1760be052587fa7562c62f84a3df5ced1"
+    },
+    {
+      "path": "results/baselines/weekly_val_forecasts_seasonal_naive.csv",
+      "size_bytes": 1968646,
+      "sha256": "a4a8ff7b674bdbd7d62a29660413cd773b5387978bd6eb9ba6dd19f2bb25152b"
+    },
+    {
+      "path": "results/baselines/weekly_val_forecasts_moving_average.csv",
+      "size_bytes": 2361873,
+      "sha256": "896a6db8768b59b3e364ddfbc663bf634b6302474ec45d9a7792326262e308da"
+    },
+    {
+      "path": "results/baselines/weekly_val_forecasts_ses.csv",
+      "size_bytes": 2091892,
+      "sha256": "eacdf9dcc1ccaa02bd557556e31ac32e736eef84ba633646ebf7f095157d283c"
+    },
+    {
+      "path": "results/baselines/weekly_val_forecasts_holt.csv",
+      "size_bytes": 2083349,
+      "sha256": "3eda90ec6120750fd695e00c1c1898cc792ff75215aecc36516a06c061f9c9d9"
+    },
+    {
+      "path": "results/baselines/weekly_val_forecasts_holt_winters.csv",
+      "size_bytes": 2411286,
+      "sha256": "7aea2f52affee239e29bbc634d9ce4527a2de34d74a2ba2b861ecef082613552"
+    },
+    {
+      "path": "results/advanced/weekly_val_forecasts_lgbm_tweedie.csv",
+      "size_bytes": 2554944,
+      "sha256": "c4910ecaf9144cb21d3c7a90f469bd111e06fb1883fdac86f8000d46dd17466f"
+    },
+    {
+      "path": "results/advanced/weekly_val_forecasts_lgbm_l2.csv",
+      "size_bytes": 2300270,
+      "sha256": "e0f54ad6c10d31c48d51db04a74fd320d1b485b49328946026e7866e1965925b"
+    },
+    {
+      "path": "results/advanced/weekly_val_forecasts_lgbm_l1.csv",
+      "size_bytes": 2298486,
+      "sha256": "a3228dad86e9f09ab4648d31333c5cf2eb56e86acfef7ec29fce5ea9a809e0cb"
+    },
+    {
+      "path": "results/baselines/weekly_test_forecasts_naive.csv",
+      "size_bytes": 1484793,
+      "sha256": "7a207524c80c0667592f00ea3e0d502cdebc4d1a6c511a8f80d17c6791bc68a9"
+    },
+    {
+      "path": "results/baselines/weekly_test_forecasts_seasonal_naive.csv",
+      "size_bytes": 1898350,
+      "sha256": "83f445b18a63e910ecb0f9b7962f7aa08446d4f788a6bdf3702f562cb3ec9fc4"
+    },
+    {
+      "path": "results/baselines/weekly_test_forecasts_moving_average.csv",
+      "size_bytes": 2291693,
+      "sha256": "7e3dfac15eba78f676ca15ad868c62117ef6d1b3effb206d924672a9d4db795b"
+    },
+    {
+      "path": "results/baselines/weekly_test_forecasts_ses.csv",
+      "size_bytes": 2004985,
+      "sha256": "28fdb8c21fb8621a3601a9f7e3f10334b38b273c4df33f98287b206a9f8e1f73"
+    },
+    {
+      "path": "results/baselines/weekly_test_forecasts_holt.csv",
+      "size_bytes": 2010901,
+      "sha256": "abbc4680e3a946e110507e713989df47168d2f96d7d0d5cc79b9017fec1f5495"
+    },
+    {
+      "path": "results/baselines/weekly_test_forecasts_holt_winters.csv",
+      "size_bytes": 2332581,
+      "sha256": "d76bf980fb2638ffe148e0aa6df1d667754476cec1400296de6e7b41058a56c6"
+    },
+    {
+      "path": "results/advanced/weekly_test_forecasts_lgbm_tweedie.csv",
+      "size_bytes": 2451402,
+      "sha256": "9646264aa22292d8ea6ef61a17914bb3eb4877728d89ac176418f471556034f3"
+    },
+    {
+      "path": "results/advanced/weekly_test_forecasts_lgbm_l2.csv",
+      "size_bytes": 2212448,
+      "sha256": "cc2fad598649547e197fd1b961c18b98951cea7c805f3a96d3a31768383b16c5"
+    },
+    {
+      "path": "results/advanced/weekly_test_forecasts_lgbm_l1.csv",
+      "size_bytes": 2229428,
+      "sha256": "322bed970c814b769743371181b891d47fc78fc4171252838c073a0590f7e5be"
+    }
+  ]
+}

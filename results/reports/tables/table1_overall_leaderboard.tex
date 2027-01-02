@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Overall weekly forecasting leaderboard across validation and locked Q4 test splits (ordered by Test RMSE).}
+\label{tab:overall_leaderboard}
+\begin{tabular}{rllrrrrrrrr}
+\toprule
+Rank & Model & Family & Val RMSE & Val MAE & Val WAPE (\%) & Val MAPE (\%) & Test RMSE & Test MAE & Test WAPE (\%) & Test MAPE (\%) \\
+\midrule
+1 & lgbm\_tweedie & Global ML & 78.40 & 25.09 & 81.33 & 232.09 & 394.35 & 42.41 & 82.34 & 310.05 \\
+2 & ses & Classical & 81.28 & 27.21 & 88.20 & 266.15 & 395.94 & 41.28 & 80.14 & 197.32 \\
+3 & lgbm\_l1 & Global ML & 82.22 & 23.34 & 75.67 & 114.93 & 396.12 & 37.72 & 73.22 & 124.78 \\
+4 & moving\_average & Classical & 79.89 & 25.48 & 82.62 & 222.35 & 396.13 & 40.30 & 78.24 & 170.46 \\
+5 & lgbm\_l2 & Global ML & 93.52 & 30.68 & 99.47 & 337.16 & 396.34 & 45.44 & 88.22 & 332.65 \\
+6 & holt & Classical & 83.20 & 27.39 & 88.78 & 257.22 & 396.91 & 42.33 & 82.18 & 191.03 \\
+7 & holt\_winters & Classical & 86.44 & 28.48 & 92.33 & 273.26 & 397.37 & 43.27 & 84.01 & 199.92 \\
+8 & naive & Classical & 95.99 & 27.66 & 89.68 & 176.46 & 399.84 & 45.95 & 89.21 & 186.09 \\
+9 & seasonal\_naive & Classical & 103.40 & 29.59 & 95.94 & 226.20 & 401.72 & 46.59 & 90.45 & 196.04 \\
+\bottomrule
+\end{tabular}
+\end{table}

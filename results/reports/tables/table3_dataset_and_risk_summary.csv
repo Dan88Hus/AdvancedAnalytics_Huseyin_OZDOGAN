@@ -1,0 +1,17 @@
+category,metric,value,notes
+Data Cleaning,Raw transaction rows,"1,067,371",Concatenated 2009-2010 and 2010-2011 workbook sheets
+Data Cleaning,Exact duplicate rows removed,"34,335",Includes December 2010 inter-sheet overlap
+Data Cleaning,Cancelled invoices removed,"19,104",Invoices prefixed with C/c
+Data Cleaning,Invalid quantity / price rows removed,"6,019","Quantity <= 0: 3,393; Price <= 0: 2,626"
+Data Cleaning,Non-merchandise rows removed,"4,496",15 service/fee stock codes excluded
+Data Cleaning,Cleaned merchandise rows retained,"1,003,417","Unique SKUs: 4,731; missing Customer ID retained: 226,838"
+Data Cleaning,Flagged extreme anomalies,7,"Action=flag, removed=0 (quantity > 10,000)"
+Split (weekly),Train split,"229,914 rows | 4,223 SKUs","2009-11-30 to 2011-04-25 (74 periods); zero-demand=42.11%; total demand=7,341,253"
+Split (weekly),Validation split,"47,954 rows | 3,207 SKUs","2011-05-02 to 2011-08-15 (16 periods); zero-demand=39.89%; total demand=1,479,189"
+Split (weekly),Test split (Q4 holdout),"45,966 rows | 3,206 SKUs","2011-08-22 to 2011-12-05 (16 periods); zero-demand=25.20%; total demand=2,367,682"
+Cold-Start & Segments,Val SKUs unseen in train (val cold-start),240,Absent from train fit; assigned to train-derived unseen segment
+Cold-Start & Segments,Test SKUs unseen in train (evaluation unseen segment),505,Train-only segment membership per evaluation spec (237 first seen in val + 268 true cold-start)
+Cold-Start & Segments,Test SKUs unseen in train + val (train_val fit-time true cold-start),268,True zero-history SKUs at train_val refit time; classical baselines predict 0.0 while LightGBM maps to __UNSEEN__
+Model Risk Audit (Test),Classical short-history / numerical fallbacks,248 SKU-model pairs,Across 6 classical models on train_val refit; convergence warnings=14
+Model Risk Audit (Test),Classical negative predictions clipped to 0.0,"8,376 points","Breakdown: holt=2,665, holt_winters=5,711"
+Model Risk Audit (Test),Global LightGBM negative predictions clipped to 0.0,"1,805 points","Breakdown: lgbm_tweedie=0, lgbm_l2=24, lgbm_l1=1,781"

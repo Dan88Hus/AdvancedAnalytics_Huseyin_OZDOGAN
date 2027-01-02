@@ -1,0 +1,1219 @@
+{
+  "granularity": "weekly",
+  "eval_split": "test",
+  "fit_split": "train_val",
+  "feature_columns": [
+    "iso_week",
+    "month",
+    "quarter",
+    "week_of_month",
+    "week_sin",
+    "week_cos",
+    "month_sin",
+    "month_cos",
+    "is_year_end_q4",
+    "is_peak_nov_dec",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "lag_8",
+    "lag_12",
+    "lag_26",
+    "lag_52",
+    "rolling_mean_4",
+    "rolling_std_4",
+    "rolling_max_4",
+    "rolling_mean_8",
+    "rolling_std_8",
+    "rolling_max_8",
+    "rolling_mean_12",
+    "rolling_std_12",
+    "rolling_max_12",
+    "ewma_4",
+    "ewma_12",
+    "yoy_rolling_mean_4",
+    "sku_history_length",
+    "sku_is_cold_start",
+    "sku_expanding_mean",
+    "sku_expanding_std",
+    "sku_expanding_zero_rate",
+    "rolling_zero_rate_4",
+    "rolling_zero_rate_12",
+    "periods_since_last_sale",
+    "sku_last_known_price",
+    "sku_expanding_mean_price",
+    "sku_expanding_mean_orders",
+    "sku_expanding_mean_revenue",
+    "stock_code_cat"
+  ],
+  "by_model": {
+    "lgbm_tweedie": [
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 1,
+        "feature": "ewma_4",
+        "importance_gain": 10911435.200668335,
+        "importance_gain_share": 0.35025784297346596,
+        "importance_split": 169,
+        "importance_split_share": 0.022533333333333332
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 2,
+        "feature": "stock_code_cat",
+        "importance_gain": 7452649.070037842,
+        "importance_gain_share": 0.2392305631389146,
+        "importance_split": 4657,
+        "importance_split_share": 0.6209333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 3,
+        "feature": "ewma_12",
+        "importance_gain": 4595573.442718506,
+        "importance_gain_share": 0.14751823308945985,
+        "importance_split": 181,
+        "importance_split_share": 0.024133333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 4,
+        "feature": "rolling_mean_8",
+        "importance_gain": 2761801.573913574,
+        "importance_gain_share": 0.08865402618534006,
+        "importance_split": 93,
+        "importance_split_share": 0.0124
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 5,
+        "feature": "iso_week",
+        "importance_gain": 1071533.592956543,
+        "importance_gain_share": 0.034396304247820524,
+        "importance_split": 507,
+        "importance_split_share": 0.0676
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 6,
+        "feature": "rolling_mean_12",
+        "importance_gain": 983301.771697998,
+        "importance_gain_share": 0.03156405653454578,
+        "importance_split": 50,
+        "importance_split_share": 0.006666666666666667
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 7,
+        "feature": "lag_1",
+        "importance_gain": 612333.03125,
+        "importance_gain_share": 0.019655933684497542,
+        "importance_split": 102,
+        "importance_split_share": 0.0136
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 8,
+        "feature": "sku_expanding_mean",
+        "importance_gain": 498610.20054626465,
+        "importance_gain_share": 0.01600542276209503,
+        "importance_split": 112,
+        "importance_split_share": 0.014933333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 9,
+        "feature": "rolling_std_12",
+        "importance_gain": 295935.831741333,
+        "importance_gain_share": 0.009499561164779586,
+        "importance_split": 45,
+        "importance_split_share": 0.006
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 10,
+        "feature": "week_of_month",
+        "importance_gain": 290761.13400268555,
+        "importance_gain_share": 0.00933345300076214,
+        "importance_split": 189,
+        "importance_split_share": 0.0252
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 11,
+        "feature": "week_sin",
+        "importance_gain": 175034.68280029297,
+        "importance_gain_share": 0.005618625718404148,
+        "importance_split": 190,
+        "importance_split_share": 0.025333333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 12,
+        "feature": "rolling_std_8",
+        "importance_gain": 173038.59257507324,
+        "importance_gain_share": 0.0055545510807595,
+        "importance_split": 33,
+        "importance_split_share": 0.0044
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 13,
+        "feature": "rolling_mean_4",
+        "importance_gain": 136235.86840820312,
+        "importance_gain_share": 0.004373181027675574,
+        "importance_split": 38,
+        "importance_split_share": 0.005066666666666666
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 14,
+        "feature": "lag_3",
+        "importance_gain": 123717.94371032715,
+        "importance_gain_share": 0.003971354758028318,
+        "importance_split": 43,
+        "importance_split_share": 0.005733333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 15,
+        "feature": "sku_expanding_mean_revenue",
+        "importance_gain": 99003.6489868164,
+        "importance_gain_share": 0.003178024146493625,
+        "importance_split": 113,
+        "importance_split_share": 0.015066666666666667
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 16,
+        "feature": "lag_4",
+        "importance_gain": 97396.53425598145,
+        "importance_gain_share": 0.0031264356497761026,
+        "importance_split": 52,
+        "importance_split_share": 0.006933333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 17,
+        "feature": "sku_last_known_price",
+        "importance_gain": 96637.79318237305,
+        "importance_gain_share": 0.00310208000755947,
+        "importance_split": 76,
+        "importance_split_share": 0.010133333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 18,
+        "feature": "sku_history_length",
+        "importance_gain": 82062.09831237793,
+        "importance_gain_share": 0.0026341991696023147,
+        "importance_split": 73,
+        "importance_split_share": 0.009733333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 19,
+        "feature": "sku_expanding_std",
+        "importance_gain": 78702.25709533691,
+        "importance_gain_share": 0.002526348028503841,
+        "importance_split": 88,
+        "importance_split_share": 0.011733333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 20,
+        "feature": "week_cos",
+        "importance_gain": 76378.27787780762,
+        "importance_gain_share": 0.002451748130976418,
+        "importance_split": 84,
+        "importance_split_share": 0.0112
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 21,
+        "feature": "sku_expanding_mean_price",
+        "importance_gain": 57829.115631103516,
+        "importance_gain_share": 0.0018563187087224618,
+        "importance_split": 45,
+        "importance_split_share": 0.006
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 22,
+        "feature": "sku_expanding_mean_orders",
+        "importance_gain": 53096.259536743164,
+        "importance_gain_share": 0.001704393692789366,
+        "importance_split": 54,
+        "importance_split_share": 0.0072
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 23,
+        "feature": "yoy_rolling_mean_4",
+        "importance_gain": 43165.912170410156,
+        "importance_gain_share": 0.0013856288388042555,
+        "importance_split": 30,
+        "importance_split_share": 0.004
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 24,
+        "feature": "sku_expanding_zero_rate",
+        "importance_gain": 37274.979904174805,
+        "importance_gain_share": 0.0011965294957088574,
+        "importance_split": 62,
+        "importance_split_share": 0.008266666666666667
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 25,
+        "feature": "rolling_max_12",
+        "importance_gain": 36605.14399719238,
+        "importance_gain_share": 0.001175027715639498,
+        "importance_split": 50,
+        "importance_split_share": 0.006666666666666667
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 26,
+        "feature": "lag_52",
+        "importance_gain": 35277.071838378906,
+        "importance_gain_share": 0.0011323965052529273,
+        "importance_split": 32,
+        "importance_split_share": 0.004266666666666667
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 27,
+        "feature": "periods_since_last_sale",
+        "importance_gain": 32630.127990722656,
+        "importance_gain_share": 0.0010474294202176629,
+        "importance_split": 48,
+        "importance_split_share": 0.0064
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 28,
+        "feature": "rolling_max_8",
+        "importance_gain": 30721.804290771484,
+        "importance_gain_share": 0.0009861720942520465,
+        "importance_split": 35,
+        "importance_split_share": 0.004666666666666667
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 29,
+        "feature": "rolling_std_4",
+        "importance_gain": 29731.035934448242,
+        "importance_gain_share": 0.0009543683598220524,
+        "importance_split": 49,
+        "importance_split_share": 0.006533333333333334
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 30,
+        "feature": "lag_2",
+        "importance_gain": 29139.080688476562,
+        "importance_gain_share": 0.0009353665544886744,
+        "importance_split": 27,
+        "importance_split_share": 0.0036
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 31,
+        "feature": "rolling_max_4",
+        "importance_gain": 28625.628295898438,
+        "importance_gain_share": 0.000918884696310846,
+        "importance_split": 25,
+        "importance_split_share": 0.0033333333333333335
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 32,
+        "feature": "lag_12",
+        "importance_gain": 25983.872848510742,
+        "importance_gain_share": 0.0008340841592917798,
+        "importance_split": 21,
+        "importance_split_share": 0.0028
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 33,
+        "feature": "month",
+        "importance_gain": 25608.63508605957,
+        "importance_gain_share": 0.0008220390005329864,
+        "importance_split": 22,
+        "importance_split_share": 0.0029333333333333334
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 34,
+        "feature": "lag_8",
+        "importance_gain": 20036.379989624023,
+        "importance_gain_share": 0.0006431692171651786,
+        "importance_split": 26,
+        "importance_split_share": 0.0034666666666666665
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 35,
+        "feature": "month_sin",
+        "importance_gain": 16439.433868408203,
+        "importance_gain_share": 0.0005277069918447495,
+        "importance_split": 16,
+        "importance_split_share": 0.0021333333333333334
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 36,
+        "feature": "month_cos",
+        "importance_gain": 13649.835144042969,
+        "importance_gain_share": 0.00043816067516059306,
+        "importance_split": 19,
+        "importance_split_share": 0.002533333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 37,
+        "feature": "rolling_zero_rate_12",
+        "importance_gain": 10995.637939453125,
+        "importance_gain_share": 0.0003529607568538886,
+        "importance_split": 15,
+        "importance_split_share": 0.002
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 38,
+        "feature": "rolling_zero_rate_4",
+        "importance_gain": 7213.651092529297,
+        "importance_gain_share": 0.0002315587111288292,
+        "importance_split": 13,
+        "importance_split_share": 0.0017333333333333333
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 39,
+        "feature": "lag_26",
+        "importance_gain": 5917.143035888672,
+        "importance_gain_share": 0.00018994071065819902,
+        "importance_split": 15,
+        "importance_split_share": 0.002
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 40,
+        "feature": "quarter",
+        "importance_gain": 495.92401123046875,
+        "importance_gain_share": 1.5919195894752098e-05,
+        "importance_split": 1,
+        "importance_split_share": 0.00013333333333333334
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 41,
+        "feature": "is_peak_nov_dec",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 42,
+        "feature": "is_year_end_q4",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      },
+      {
+        "model_name": "lgbm_tweedie",
+        "rank_by_gain": 43,
+        "feature": "sku_is_cold_start",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      }
+    ],
+    "lgbm_l2": [
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 1,
+        "feature": "stock_code_cat",
+        "importance_gain": 12637361003.0,
+        "importance_gain_share": 0.2660162741482877,
+        "importance_split": 1168,
+        "importance_split_share": 0.19466666666666665
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 2,
+        "feature": "sku_expanding_mean_revenue",
+        "importance_gain": 4049995476.0,
+        "importance_gain_share": 0.08525234869742061,
+        "importance_split": 238,
+        "importance_split_share": 0.03966666666666667
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 3,
+        "feature": "rolling_mean_8",
+        "importance_gain": 2798726212.0,
+        "importance_gain_share": 0.0589131480141029,
+        "importance_split": 152,
+        "importance_split_share": 0.025333333333333333
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 4,
+        "feature": "iso_week",
+        "importance_gain": 2439625873.0,
+        "importance_gain_share": 0.051354090849914116,
+        "importance_split": 288,
+        "importance_split_share": 0.048
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 5,
+        "feature": "ewma_4",
+        "importance_gain": 2132537874.0,
+        "importance_gain_share": 0.04488989272261202,
+        "importance_split": 123,
+        "importance_split_share": 0.0205
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 6,
+        "feature": "ewma_12",
+        "importance_gain": 2040958266.0,
+        "importance_gain_share": 0.042962143242136035,
+        "importance_split": 125,
+        "importance_split_share": 0.020833333333333332
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 7,
+        "feature": "sku_expanding_mean",
+        "importance_gain": 1850033157.0,
+        "importance_gain_share": 0.038943172341053225,
+        "importance_split": 254,
+        "importance_split_share": 0.042333333333333334
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 8,
+        "feature": "week_sin",
+        "importance_gain": 1790421472.0,
+        "importance_gain_share": 0.03768834719712983,
+        "importance_split": 315,
+        "importance_split_share": 0.0525
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 9,
+        "feature": "lag_1",
+        "importance_gain": 1763666411.0,
+        "importance_gain_share": 0.037125153533504915,
+        "importance_split": 256,
+        "importance_split_share": 0.042666666666666665
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 10,
+        "feature": "lag_4",
+        "importance_gain": 1675896508.0,
+        "importance_gain_share": 0.03527759829053339,
+        "importance_split": 303,
+        "importance_split_share": 0.0505
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 11,
+        "feature": "sku_last_known_price",
+        "importance_gain": 1502242126.0,
+        "importance_gain_share": 0.03162217595368654,
+        "importance_split": 117,
+        "importance_split_share": 0.0195
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 12,
+        "feature": "lag_2",
+        "importance_gain": 993312520.0,
+        "importance_gain_share": 0.020909214793541065,
+        "importance_split": 184,
+        "importance_split_share": 0.030666666666666665
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 13,
+        "feature": "sku_expanding_zero_rate",
+        "importance_gain": 915153891.0,
+        "importance_gain_share": 0.01926397673520099,
+        "importance_split": 98,
+        "importance_split_share": 0.01633333333333333
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 14,
+        "feature": "sku_expanding_mean_orders",
+        "importance_gain": 899709098.0,
+        "importance_gain_share": 0.01893886405638488,
+        "importance_split": 163,
+        "importance_split_share": 0.027166666666666665
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 15,
+        "feature": "lag_12",
+        "importance_gain": 807813173.0,
+        "importance_gain_share": 0.01700445610743832,
+        "importance_split": 182,
+        "importance_split_share": 0.030333333333333334
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 16,
+        "feature": "sku_history_length",
+        "importance_gain": 726946079.0,
+        "importance_gain_share": 0.015302204898347068,
+        "importance_split": 173,
+        "importance_split_share": 0.028833333333333332
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 17,
+        "feature": "rolling_mean_4",
+        "importance_gain": 695011825.0,
+        "importance_gain_share": 0.01462998929377833,
+        "importance_split": 95,
+        "importance_split_share": 0.015833333333333335
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 18,
+        "feature": "week_of_month",
+        "importance_gain": 662916589.0,
+        "importance_gain_share": 0.013954385020338394,
+        "importance_split": 73,
+        "importance_split_share": 0.012166666666666666
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 19,
+        "feature": "sku_expanding_std",
+        "importance_gain": 662778676.0,
+        "importance_gain_share": 0.013951481953597807,
+        "importance_split": 204,
+        "importance_split_share": 0.034
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 20,
+        "feature": "rolling_zero_rate_12",
+        "importance_gain": 650553398.0,
+        "importance_gain_share": 0.01369414002095736,
+        "importance_split": 29,
+        "importance_split_share": 0.004833333333333334
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 21,
+        "feature": "rolling_mean_12",
+        "importance_gain": 638423976.0,
+        "importance_gain_share": 0.013438815855789783,
+        "importance_split": 84,
+        "importance_split_share": 0.014
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 22,
+        "feature": "rolling_max_8",
+        "importance_gain": 599009422.0,
+        "importance_gain_share": 0.012609140039786151,
+        "importance_split": 130,
+        "importance_split_share": 0.021666666666666667
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 23,
+        "feature": "lag_3",
+        "importance_gain": 581138193.0,
+        "importance_gain_share": 0.012232950916764164,
+        "importance_split": 157,
+        "importance_split_share": 0.026166666666666668
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 24,
+        "feature": "rolling_std_4",
+        "importance_gain": 561018170.0,
+        "importance_gain_share": 0.011809424711176837,
+        "importance_split": 98,
+        "importance_split_share": 0.01633333333333333
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 25,
+        "feature": "week_cos",
+        "importance_gain": 511753237.0,
+        "importance_gain_share": 0.01077239855360217,
+        "importance_split": 94,
+        "importance_split_share": 0.015666666666666666
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 26,
+        "feature": "lag_8",
+        "importance_gain": 472358756.0,
+        "importance_gain_share": 0.009943145273970626,
+        "importance_split": 159,
+        "importance_split_share": 0.0265
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 27,
+        "feature": "rolling_max_4",
+        "importance_gain": 400640835.0,
+        "importance_gain_share": 0.008433484029858643,
+        "importance_split": 116,
+        "importance_split_share": 0.019333333333333334
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 28,
+        "feature": "rolling_std_8",
+        "importance_gain": 360070711.0,
+        "importance_gain_share": 0.007579483481353934,
+        "importance_split": 71,
+        "importance_split_share": 0.011833333333333333
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 29,
+        "feature": "lag_26",
+        "importance_gain": 340125069.0,
+        "importance_gain_share": 0.007159627993402293,
+        "importance_split": 102,
+        "importance_split_share": 0.017
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 30,
+        "feature": "sku_expanding_mean_price",
+        "importance_gain": 337528825.0,
+        "importance_gain_share": 0.007104977093147414,
+        "importance_split": 102,
+        "importance_split_share": 0.017
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 31,
+        "feature": "month_sin",
+        "importance_gain": 336371952.0,
+        "importance_gain_share": 0.007080624932514376,
+        "importance_split": 76,
+        "importance_split_share": 0.012666666666666666
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 32,
+        "feature": "rolling_max_12",
+        "importance_gain": 261191980.0,
+        "importance_gain_share": 0.005498087562784653,
+        "importance_split": 87,
+        "importance_split_share": 0.0145
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 33,
+        "feature": "rolling_std_12",
+        "importance_gain": 168201816.0,
+        "importance_gain_share": 0.0035406458980378826,
+        "importance_split": 48,
+        "importance_split_share": 0.008
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 34,
+        "feature": "lag_52",
+        "importance_gain": 74583878.0,
+        "importance_gain_share": 0.0015699895992826727,
+        "importance_split": 44,
+        "importance_split_share": 0.007333333333333333
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 35,
+        "feature": "month",
+        "importance_gain": 69501508.0,
+        "importance_gain_share": 0.0014630057811483264,
+        "importance_split": 26,
+        "importance_split_share": 0.004333333333333333
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 36,
+        "feature": "month_cos",
+        "importance_gain": 49588152.0,
+        "importance_gain_share": 0.0010438299130496845,
+        "importance_split": 25,
+        "importance_split_share": 0.004166666666666667
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 37,
+        "feature": "yoy_rolling_mean_4",
+        "importance_gain": 39004072.0,
+        "importance_gain_share": 0.0008210351755867739,
+        "importance_split": 35,
+        "importance_split_share": 0.005833333333333334
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 38,
+        "feature": "rolling_zero_rate_4",
+        "importance_gain": 6021109.0,
+        "importance_gain_share": 0.0001267442610874604,
+        "importance_split": 5,
+        "importance_split_share": 0.0008333333333333334
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 39,
+        "feature": "periods_since_last_sale",
+        "importance_gain": 3778200.0,
+        "importance_gain_share": 7.953105769064186e-05,
+        "importance_split": 1,
+        "importance_split_share": 0.00016666666666666666
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 40,
+        "feature": "is_peak_nov_dec",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 41,
+        "feature": "is_year_end_q4",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 42,
+        "feature": "quarter",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      },
+      {
+        "model_name": "lgbm_l2",
+        "rank_by_gain": 43,
+        "feature": "sku_is_cold_start",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      }
+    ],
+    "lgbm_l1": [
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 1,
+        "feature": "rolling_mean_8",
+        "importance_gain": 1563643.842578888,
+        "importance_gain_share": 0.29139491512647137,
+        "importance_split": 251,
+        "importance_split_share": 0.041833333333333333
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 2,
+        "feature": "rolling_zero_rate_12",
+        "importance_gain": 772282.468044281,
+        "importance_gain_share": 0.1439197201443727,
+        "importance_split": 304,
+        "importance_split_share": 0.050666666666666665
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 3,
+        "feature": "rolling_mean_4",
+        "importance_gain": 537369.2047309875,
+        "importance_gain_share": 0.10014214844853044,
+        "importance_split": 216,
+        "importance_split_share": 0.036
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 4,
+        "feature": "iso_week",
+        "importance_gain": 508422.7869987488,
+        "importance_gain_share": 0.09474780051032623,
+        "importance_split": 418,
+        "importance_split_share": 0.06966666666666667
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 5,
+        "feature": "stock_code_cat",
+        "importance_gain": 339514.88426971436,
+        "importance_gain_share": 0.06327074503281963,
+        "importance_split": 2459,
+        "importance_split_share": 0.4098333333333333
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 6,
+        "feature": "ewma_4",
+        "importance_gain": 299188.6548690796,
+        "importance_gain_share": 0.055755697249183604,
+        "importance_split": 104,
+        "importance_split_share": 0.017333333333333333
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 7,
+        "feature": "rolling_std_8",
+        "importance_gain": 292623.18950653076,
+        "importance_gain_share": 0.05453218127323707,
+        "importance_split": 63,
+        "importance_split_share": 0.0105
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 8,
+        "feature": "sku_expanding_mean_orders",
+        "importance_gain": 235990.14840698242,
+        "importance_gain_share": 0.043978256040915965,
+        "importance_split": 415,
+        "importance_split_share": 0.06916666666666667
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 9,
+        "feature": "rolling_zero_rate_4",
+        "importance_gain": 173006.85355377197,
+        "importance_gain_share": 0.03224092087649162,
+        "importance_split": 76,
+        "importance_split_share": 0.012666666666666666
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 10,
+        "feature": "week_of_month",
+        "importance_gain": 125933.68481445312,
+        "importance_gain_share": 0.023468538294211957,
+        "importance_split": 199,
+        "importance_split_share": 0.033166666666666664
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 11,
+        "feature": "lag_1",
+        "importance_gain": 116674.37939453125,
+        "importance_gain_share": 0.021743008193624434,
+        "importance_split": 161,
+        "importance_split_share": 0.026833333333333334
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 12,
+        "feature": "sku_expanding_zero_rate",
+        "importance_gain": 84954.19603347778,
+        "importance_gain_share": 0.015831751495266697,
+        "importance_split": 314,
+        "importance_split_share": 0.052333333333333336
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 13,
+        "feature": "rolling_mean_12",
+        "importance_gain": 44517.668102264404,
+        "importance_gain_share": 0.008296148883170812,
+        "importance_split": 68,
+        "importance_split_share": 0.011333333333333334
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 14,
+        "feature": "lag_4",
+        "importance_gain": 35559.97055053711,
+        "importance_gain_share": 0.00662682531552949,
+        "importance_split": 102,
+        "importance_split_share": 0.017
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 15,
+        "feature": "week_cos",
+        "importance_gain": 33487.75116729736,
+        "importance_gain_share": 0.006240654133282078,
+        "importance_split": 69,
+        "importance_split_share": 0.0115
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 16,
+        "feature": "rolling_max_8",
+        "importance_gain": 28853.318523406982,
+        "importance_gain_share": 0.0053769983120827225,
+        "importance_split": 17,
+        "importance_split_share": 0.0028333333333333335
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 17,
+        "feature": "periods_since_last_sale",
+        "importance_gain": 21125.0650100708,
+        "importance_gain_share": 0.003936789413309256,
+        "importance_split": 116,
+        "importance_split_share": 0.019333333333333334
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 18,
+        "feature": "lag_2",
+        "importance_gain": 20422.948249816895,
+        "importance_gain_share": 0.0038059455163860106,
+        "importance_split": 50,
+        "importance_split_share": 0.008333333333333333
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 19,
+        "feature": "week_sin",
+        "importance_gain": 19209.15217590332,
+        "importance_gain_share": 0.0035797469446220277,
+        "importance_split": 70,
+        "importance_split_share": 0.011666666666666667
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 20,
+        "feature": "sku_history_length",
+        "importance_gain": 17140.224822998047,
+        "importance_gain_share": 0.003194189253039041,
+        "importance_split": 60,
+        "importance_split_share": 0.01
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 21,
+        "feature": "sku_expanding_mean",
+        "importance_gain": 17038.477535247803,
+        "importance_gain_share": 0.0031752280027395915,
+        "importance_split": 79,
+        "importance_split_share": 0.013166666666666667
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 22,
+        "feature": "month",
+        "importance_gain": 16734.716640472412,
+        "importance_gain_share": 0.0031186202396790274,
+        "importance_split": 34,
+        "importance_split_share": 0.005666666666666667
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 23,
+        "feature": "rolling_max_4",
+        "importance_gain": 12374.926153182983,
+        "importance_gain_share": 0.0023061457205982502,
+        "importance_split": 40,
+        "importance_split_share": 0.006666666666666667
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 24,
+        "feature": "rolling_std_4",
+        "importance_gain": 8504.00712966919,
+        "importance_gain_share": 0.0015847754893453887,
+        "importance_split": 63,
+        "importance_split_share": 0.0105
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 25,
+        "feature": "lag_3",
+        "importance_gain": 7387.249622344971,
+        "importance_gain_share": 0.0013766606679248754,
+        "importance_split": 28,
+        "importance_split_share": 0.004666666666666667
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 26,
+        "feature": "lag_52",
+        "importance_gain": 7228.936874389648,
+        "importance_gain_share": 0.0013471580865200231,
+        "importance_split": 42,
+        "importance_split_share": 0.007
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 27,
+        "feature": "month_cos",
+        "importance_gain": 7029.3747215271,
+        "importance_gain_share": 0.0013099684177397398,
+        "importance_split": 22,
+        "importance_split_share": 0.0036666666666666666
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 28,
+        "feature": "lag_8",
+        "importance_gain": 6509.325077056885,
+        "importance_gain_share": 0.0012130538788368026,
+        "importance_split": 41,
+        "importance_split_share": 0.006833333333333334
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 29,
+        "feature": "ewma_12",
+        "importance_gain": 2410.702777862549,
+        "importance_gain_share": 0.00044924970266364594,
+        "importance_split": 10,
+        "importance_split_share": 0.0016666666666666668
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 30,
+        "feature": "rolling_std_12",
+        "importance_gain": 2097.4906120300293,
+        "importance_gain_share": 0.00039088063549243,
+        "importance_split": 12,
+        "importance_split_share": 0.002
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 31,
+        "feature": "lag_12",
+        "importance_gain": 1421.176399230957,
+        "importance_gain_share": 0.0002648452064062382,
+        "importance_split": 12,
+        "importance_split_share": 0.002
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 32,
+        "feature": "sku_expanding_std",
+        "importance_gain": 1352.411205291748,
+        "importance_gain_share": 0.00025203037779506084,
+        "importance_split": 13,
+        "importance_split_share": 0.0021666666666666666
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 33,
+        "feature": "sku_expanding_mean_price",
+        "importance_gain": 1225.590093612671,
+        "importance_gain_share": 0.0002283964618944807,
+        "importance_split": 16,
+        "importance_split_share": 0.0026666666666666666
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 34,
+        "feature": "rolling_max_12",
+        "importance_gain": 1112.6628952026367,
+        "importance_gain_share": 0.00020735176456628977,
+        "importance_split": 13,
+        "importance_split_share": 0.0021666666666666666
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 35,
+        "feature": "month_sin",
+        "importance_gain": 659.7815971374512,
+        "importance_gain_share": 0.0001229544716415661,
+        "importance_split": 9,
+        "importance_split_share": 0.0015
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 36,
+        "feature": "is_peak_nov_dec",
+        "importance_gain": 622.8759765625,
+        "importance_gain_share": 0.00011607687593704102,
+        "importance_split": 1,
+        "importance_split_share": 0.00016666666666666666
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 37,
+        "feature": "sku_expanding_mean_revenue",
+        "importance_gain": 618.0912971496582,
+        "importance_gain_share": 0.00011518522068061579,
+        "importance_split": 8,
+        "importance_split_share": 0.0013333333333333333
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 38,
+        "feature": "lag_26",
+        "importance_gain": 591.7181930541992,
+        "importance_gain_share": 0.0001102704260066297,
+        "importance_split": 9,
+        "importance_split_share": 0.0015
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 39,
+        "feature": "yoy_rolling_mean_4",
+        "importance_gain": 565.3557052612305,
+        "importance_gain_share": 0.00010535760974772692,
+        "importance_split": 9,
+        "importance_split_share": 0.0015
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 40,
+        "feature": "sku_last_known_price",
+        "importance_gain": 421.21139907836914,
+        "importance_gain_share": 7.849540703739336e-05,
+        "importance_split": 5,
+        "importance_split_share": 0.0008333333333333334
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 41,
+        "feature": "quarter",
+        "importance_gain": 237.79649353027344,
+        "importance_gain_share": 4.431487987401493e-05,
+        "importance_split": 2,
+        "importance_split_share": 0.0003333333333333333
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 42,
+        "feature": "is_year_end_q4",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      },
+      {
+        "model_name": "lgbm_l1",
+        "rank_by_gain": 43,
+        "feature": "sku_is_cold_start",
+        "importance_gain": 0.0,
+        "importance_gain_share": 0.0,
+        "importance_split": 0,
+        "importance_split_share": 0.0
+      }
+    ]
+  }
+}

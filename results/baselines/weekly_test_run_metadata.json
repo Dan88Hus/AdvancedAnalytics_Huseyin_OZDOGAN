@@ -1,0 +1,201 @@
+{
+  "granularity": "weekly",
+  "eval_split": "test",
+  "fit_split": "train_val",
+  "test_fit_mode": "train_val",
+  "segment_fit_split": "train",
+  "total_runtime_seconds": 73.3636,
+  "config": {
+    "granularity": "weekly",
+    "step_days": 7,
+    "ma_window": 12,
+    "ma_window_explicit": 12,
+    "ma_candidate_windows": [
+      2,
+      4,
+      8,
+      12
+    ],
+    "seasonal_periods": 4,
+    "damped_trend": true,
+    "initialization_method": "estimated",
+    "use_brute": false,
+    "rank_by": "rmse",
+    "test_fit_mode": "train_val"
+  },
+  "ma_tuning": null,
+  "models": {
+    "naive": {
+      "model_name": "naive",
+      "granularity": "weekly",
+      "fit_split": "train_val",
+      "target_split": "test",
+      "hyperparameters": {},
+      "n_target_skus": 3206,
+      "n_target_rows": 45966,
+      "runtime_seconds": 0.7985,
+      "resolution_counts": {
+        "cold_start_zero": 268,
+        "native": 2938
+      },
+      "native_sku_count": 2938,
+      "constant_series_sku_count": 0,
+      "cold_start_sku_count": 268,
+      "fallback_sku_count": 0,
+      "clipped_negative_prediction_count": 0,
+      "clipped_negative_sku_count": 0,
+      "convergence_warning_count": 0
+    },
+    "seasonal_naive": {
+      "model_name": "seasonal_naive",
+      "granularity": "weekly",
+      "fit_split": "train_val",
+      "target_split": "test",
+      "hyperparameters": {
+        "seasonal_periods": 4
+      },
+      "n_target_skus": 3206,
+      "n_target_rows": 45966,
+      "runtime_seconds": 0.8612,
+      "resolution_counts": {
+        "cold_start_zero": 268,
+        "fallback_to_naive_insufficient_history": 26,
+        "native": 2912
+      },
+      "native_sku_count": 2912,
+      "constant_series_sku_count": 0,
+      "cold_start_sku_count": 268,
+      "fallback_sku_count": 26,
+      "clipped_negative_prediction_count": 0,
+      "clipped_negative_sku_count": 0,
+      "convergence_warning_count": 0
+    },
+    "moving_average": {
+      "model_name": "moving_average",
+      "granularity": "weekly",
+      "fit_split": "train_val",
+      "target_split": "test",
+      "hyperparameters": {
+        "window": 12
+      },
+      "n_target_skus": 3206,
+      "n_target_rows": 45966,
+      "runtime_seconds": 0.8791,
+      "resolution_counts": {
+        "cold_start_zero": 268,
+        "native": 2796,
+        "short_history_mean": 142
+      },
+      "native_sku_count": 2796,
+      "constant_series_sku_count": 0,
+      "cold_start_sku_count": 268,
+      "fallback_sku_count": 142,
+      "clipped_negative_prediction_count": 0,
+      "clipped_negative_sku_count": 0,
+      "convergence_warning_count": 0
+    },
+    "ses": {
+      "model_name": "ses",
+      "granularity": "weekly",
+      "fit_split": "train_val",
+      "target_split": "test",
+      "hyperparameters": {
+        "initialization_method": "estimated",
+        "use_brute": false,
+        "min_obs": 2
+      },
+      "n_target_skus": 3206,
+      "n_target_rows": 45966,
+      "runtime_seconds": 7.9725,
+      "resolution_counts": {
+        "cold_start_zero": 268,
+        "fallback_to_train_mean_insufficient_history": 2,
+        "native": 2936
+      },
+      "native_sku_count": 2936,
+      "constant_series_sku_count": 0,
+      "cold_start_sku_count": 268,
+      "fallback_sku_count": 2,
+      "clipped_negative_prediction_count": 0,
+      "clipped_negative_sku_count": 0,
+      "convergence_warning_count": 14
+    },
+    "holt": {
+      "model_name": "holt",
+      "granularity": "weekly",
+      "fit_split": "train_val",
+      "target_split": "test",
+      "hyperparameters": {
+        "damped_trend": true,
+        "initialization_method": "estimated",
+        "use_brute": false,
+        "min_obs": 4
+      },
+      "n_target_skus": 3206,
+      "n_target_rows": 45966,
+      "runtime_seconds": 17.5874,
+      "resolution_counts": {
+        "cold_start_zero": 268,
+        "fallback_to_ses_insufficient_history": 24,
+        "fallback_to_train_mean_insufficient_history": 2,
+        "native": 2912
+      },
+      "native_sku_count": 2912,
+      "constant_series_sku_count": 0,
+      "cold_start_sku_count": 268,
+      "fallback_sku_count": 26,
+      "clipped_negative_prediction_count": 2665,
+      "clipped_negative_sku_count": 232,
+      "convergence_warning_count": 0
+    },
+    "holt_winters": {
+      "model_name": "holt_winters",
+      "granularity": "weekly",
+      "fit_split": "train_val",
+      "target_split": "test",
+      "hyperparameters": {
+        "trend": "add",
+        "damped_trend": true,
+        "seasonal": "add",
+        "seasonal_periods": 4,
+        "initialization_method": "estimated",
+        "use_brute": false,
+        "min_obs": 8
+      },
+      "n_target_skus": 3206,
+      "n_target_rows": 45966,
+      "runtime_seconds": 42.8682,
+      "resolution_counts": {
+        "cold_start_zero": 268,
+        "fallback_to_holt_insufficient_history": 26,
+        "fallback_to_ses_insufficient_history": 24,
+        "fallback_to_train_mean_insufficient_history": 2,
+        "native": 2886
+      },
+      "native_sku_count": 2886,
+      "constant_series_sku_count": 0,
+      "cold_start_sku_count": 268,
+      "fallback_sku_count": 52,
+      "clipped_negative_prediction_count": 5711,
+      "clipped_negative_sku_count": 837,
+      "convergence_warning_count": 0
+    }
+  },
+  "artifacts": {
+    "by_abc_segment_csv": "results/baselines/weekly_test_by_abc_segment.csv",
+    "by_abc_segment_json": "results/baselines/weekly_test_by_abc_segment.json",
+    "by_intermittency_segment_csv": "results/baselines/weekly_test_by_intermittency_segment.csv",
+    "by_intermittency_segment_json": "results/baselines/weekly_test_by_intermittency_segment.json",
+    "by_sku_csv": "results/baselines/weekly_test_by_sku.csv",
+    "by_sku_json": "results/baselines/weekly_test_by_sku.json",
+    "forecasts_holt_csv": "results/baselines/weekly_test_forecasts_holt.csv",
+    "forecasts_holt_winters_csv": "results/baselines/weekly_test_forecasts_holt_winters.csv",
+    "forecasts_moving_average_csv": "results/baselines/weekly_test_forecasts_moving_average.csv",
+    "forecasts_naive_csv": "results/baselines/weekly_test_forecasts_naive.csv",
+    "forecasts_seasonal_naive_csv": "results/baselines/weekly_test_forecasts_seasonal_naive.csv",
+    "forecasts_ses_csv": "results/baselines/weekly_test_forecasts_ses.csv",
+    "overall_csv": "results/baselines/weekly_test_overall.csv",
+    "overall_json": "results/baselines/weekly_test_overall.json",
+    "summary_json": "results/baselines/weekly_test_summary.json"
+  }
+}
